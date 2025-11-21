@@ -122,3 +122,4 @@ Le processus de paiement et de validation s’effectue ainsi :
 Voir le fichier [`tests/mock.md`](tests/mock.md) pour :
 - Les identifiants de test (admin, employé, utilisateur)
 - Les variables d’environnement de production et de test
+- Carte de test pour stripe
