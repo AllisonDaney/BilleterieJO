@@ -8,9 +8,15 @@
 
 | Rôle       | Email                  | Mot de passe   |
 |------------|------------------------|----------------|
-| Admin      | `admin@example.com`       | `passwordpasswordpassword`    |
-| Employé    | `employee@example.com`    | `passwordpasswordpassword`  |
-| Utilisateur| `user@example.com`        | `passwordpasswordpassword`     |
+| Admin      | `admin.billeteriejo@yopmail.fr`       | `passwordpasswordpassword`    |
+| Employé    | `employee.billeteriejo@yopmail.fr`    | `passwordpasswordpassword`  |
+| Utilisateur| `user.billeteriejo@yopmail.fr`        | `passwordpasswordpassword`     |
+
+## Code carte stripe de test
+
+Num : 4242424242424242
+CVC : 123
+Date : 02/30
 
 ---
 
@@ -25,12 +31,12 @@ NUXT_PUBLIC_API_URL=http://localhost:3000
 #NUXT_PUBLIC_API_URL=https://billeterie-jo.nuxt.dev
 
 # Supabase (projet test créé pour l'école)
-NUXT_POSTGRES_URL=postgresql://postgres:8rihgT2Ta1bmTwuH@db.celtkzfdlvlfribqjlmy.supabase.co:5432/postgres
+NUXT_POSTGRES_URL=postgresql://postgres:qgPn9o7WzHprzMTb@db.dbjyisrsihgektccckqj.supabase.co:5432/postgres?sslmode=require
 NUXT_POSTGRES_TEST_URL=postgresql://postgres:yHuNHJFaOwjdqvQE@db.fanbkpkrqnlxwpphpafi.supabase.co:5432/postgres
 
 # Stripe (clé test)
-NUXT_STRIPE_PUBLIC_KEY=Clé stripe publique
-NUXT_STRIPE_SECRET_KEY=Clé stripe secrète
+NUXT_STRIPE_PUBLIC_KEY=pk_test_51IpuD7GlMVInnzclj2jYQmZBhW60xNBj695MF7BaUHs1cD1oOGYa7HC8ZN4KHOnHxTKGaVstosSrBjX9r41cGsvi00ugFwRqJY
+NUXT_STRIPE_SECRET_KEY=sk_test_51IpuD7GlMVInnzclSphewlEfQKfMMOVwhz8W5KAqDw6Esj7eFtZxkzLQ5BE1DpR4IrdY6W4KNsKTqSUsXnGgLBcX005V0Hd2em
 
 # Cloudinary (compte test)
 CLOUDINARY_CLOUD_NAME=jo-billetterie
