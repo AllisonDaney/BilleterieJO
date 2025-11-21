@@ -14,9 +14,11 @@
 
 ## Code carte stripe de test
 
+```env
 Num : 4242424242424242
 CVC : 123
 Date : 02/30
+```
 
 ---
 
