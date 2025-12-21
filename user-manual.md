@@ -26,7 +26,7 @@ Ce guide vous accompagne étape par étape pour acheter vos e-tickets en toute s
    - Confirmation du mot de passe
 5. Cliquez sur **"Créer un compte"**
 
-> Une clé secrète est générée automatiquement en arrière-plan pour sécuriser vos billets. Elle n’est pas visible par vous, mais utilisée par le système, les employés et les administrateurs.
+> Une clé secrète est générée automatiquement en arrière-plan pour sécuriser vos billets. Elle n'est pas visible par vous, mais utilisée par le système, les employés et les administrateurs.
 
 ---
 
@@ -35,7 +35,7 @@ Ce guide vous accompagne étape par étape pour acheter vos e-tickets en toute s
 1. Rendez-vous sur [https://billeterie-jo.nuxt.dev](https://billeterie-jo.nuxt.dev)
 2. Cliquez sur **"Se connecter"**
 3. Saisissez vos identifiants
-4. Vous êtes redirigé vers la page d’accueil
+4. Vous êtes redirigé vers la page d'accueil
 
 ---
 
@@ -52,11 +52,11 @@ Ce guide vous accompagne étape par étape pour acheter vos e-tickets en toute s
 
 ## Étape 4 – Payer votre billet
 
-1. Si vous êtes connecté, une page de paiement Stripe s’ouvre
+1. Si vous êtes connecté, une page de paiement Stripe s'ouvre
 2. Saisissez vos informations bancaires (paiement sécurisé)
 3. Cliquez sur **"Payer"**
 
-> Une seconde clé de sécurité est générée automatiquement à l’achat pour authentifier votre ticket.
+> Une seconde clé de sécurité est générée automatiquement à l'achat pour authentifier votre ticket.
 
 ---
 
@@ -70,11 +70,11 @@ Après paiement, vous recevez :
 
 ## Étape 6 – Présenter votre billet le jour J
 
-1. Rendez-vous à l’entrée de l’évènement
+1. Rendez-vous à l'entrée de l'évènement
 2. Présentez le QR code (sur téléphone par mail ou imprimé)
-3. L’employé scanne votre billet
+3. L'employé scanne votre billet
 
-En cas de succès, vous accédez à l’événement.  
+En cas de succès, vous accédez à l'événement.  
 Le système vérifie que :
 - Les 2 clés correspondent
-- Le billet n’a pas déjà été utilisé
+- Le billet n'a pas déjà été utilisé

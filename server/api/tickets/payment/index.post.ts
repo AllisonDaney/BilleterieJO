@@ -2,6 +2,8 @@ import { eq } from 'drizzle-orm'
 import Stripe from 'stripe'
 import { tickets } from '~/server/database/schema/tickets'
 import { users } from '~/server/database/schema/users'
+import { defineEventHandler, readBody } from 'h3'
+import { useDrizzle, getJwtSecret } from '~~/server/utils/useDrizzle'
 
 export default defineEventHandler(async (event) => {
   const { db, client } = useDrizzle()

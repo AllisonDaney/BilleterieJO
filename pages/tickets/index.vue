@@ -93,11 +93,11 @@ watchEffect(() => {
     </div>
     <div class="mx-auto max-w-3xl text-center">
       <p class="mt-2 text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl 2xl:text-6xl">
-        Choisissez l’offre qui <br> vous convient
+        Choisissez l'offre qui <br> vous convient
       </p>
     </div>
     <p class="mx-auto mt-4 max-w-2xl text-center text-md font-medium text-pretty text-gray-600 sm:text-xl/8 2xl:text-lg">
-      Réservez vos billets pour les Jeux Olympiques 2024 selon vos envies. Que vous veniez seul, en duo ou en famille, vivez l’expérience des JO avec des offres adaptées à tous.
+      Réservez vos billets pour les Jeux Olympiques 2024 selon vos envies. Que vous veniez seul, en duo ou en famille, vivez l'expérience des JO avec des offres adaptées à tous.
     </p>
     <UAlert v-if="errorMessage" class="mx-auto max-w-3xl mt-4" :title="errorMessage" variant="subtle" color="error" icon="lucide:triangle-alert" close @update:open="errorMessage = ''" />
     <UAlert v-if="successMessage" class="mx-auto max-w-3xl mt-4" :title="successMessage" variant="subtle" color="success" icon="lucide:check-circle" close @update:open="successMessage = ''" />
