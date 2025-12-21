@@ -1,5 +1,6 @@
 import { ofetch } from 'ofetch'
 import { createHash } from 'node:crypto'
+import { defineEventHandler, readBody } from 'h3'
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()

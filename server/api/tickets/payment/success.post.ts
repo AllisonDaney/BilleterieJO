@@ -4,6 +4,8 @@ import * as jose from 'jose'
 import { tickets } from '~/server/database/schema/tickets'
 import { users } from '~/server/database/schema/users'
 import { usersTickets } from '~/server/database/schema/users_tickets'
+import { defineEventHandler, readBody } from 'h3'
+import { useDrizzle, getJwtSecret } from '~~/server/utils/useDrizzle'
 
 function generateTicketKey(): string {
   return randomBytes(32).toString('hex')
@@ -33,7 +35,7 @@ export default defineEventHandler(async (event) => {
   const { db, client } = useDrizzle()
   const { generateQRCodeWithUrl } = useQRCode()
   const config = useRuntimeConfig()
-  const { uploadFile } = useCloudinary(config)
+  const { uploadFile } = useCloudinary()
   const { sendEmail } = useEmail(config)
 
   const { ticketId, userId } = await readBody(event)
@@ -64,7 +66,7 @@ export default defineEventHandler(async (event) => {
   const payload = generateTicketPayload(userId, ticketId, timestamp, ticketSecurityKey)
   const token = await new jose.SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
-    .sign(new TextEncoder().encode(config.private.NUXT_JWT_SECRET))
+    .sign(new TextEncoder().encode(getJwtSecret()))
   const qrCode = await generateQRCodeWithUrl(`${config.public.NUXT_PROJECT_URL}/api/tickets/verify?token=${token}`)
   const qrCodeUrl = await uploadFile({ folder: 'tickets-secures', file: qrCode, publicId: `qr_${Date.now()}` })
   
@@ -72,7 +74,7 @@ export default defineEventHandler(async (event) => {
     {
       sender: { name: 'Ma Billetterie', email: 'azerty24041997@gmail.com' },
       to: [{ email: user?.email as string, name: `${user?.firstname} ${user?.lastname}` }],
-      subject: 'Votre billet pour l’événement',
+      subject: "Votre billet pour l'événement",
       htmlContent: `
           <h1>Merci ${user?.firstname} ${user?.lastname} !</h1>
           <p>Voici votre billet ${ticket.name} :</p>

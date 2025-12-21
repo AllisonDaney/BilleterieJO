@@ -54,3 +54,12 @@ export async function reset(
     sql`TRUNCATE ${joined} RESTART IDENTITY CASCADE`,
   )
 }
+
+export function getJwtSecret() {
+  if (process.env.NODE_ENV === 'test' || process.env.APP_ENV === 'test') {
+    return process.env.NUXT_JWT_SECRET || ''
+  }
+  
+  const config = useRuntimeConfig()
+  return config.private.NUXT_JWT_SECRET
+}
