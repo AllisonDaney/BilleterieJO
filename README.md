@@ -1,5 +1,9 @@
 # Documentation technique - Billetterie JO
 
+[![codecov](https://codecov.io/gh/ton-username/billeterie-jo/branch/main/graph/badge.svg)](https://codecov.io/gh/ton-username/billeterie-jo)
+[![Tests](https://github.com/ton-username/billeterie-jo/actions/workflows/test.yml/badge.svg)](https://github.com/ton-username/billeterie-jo/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 ## Sommaire
 - [1. Présentation générale](#1-présentation-générale)
 - [2. Architecture de l'application](#2-architecture-de-lapplication)
