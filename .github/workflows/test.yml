@@ -24,8 +24,7 @@ jobs:
     env:
       APP_ENV: test
       NUXT_JWT_SECRET: test-jwt-secret-key-minimum-32-characters-for-github-actions
-      NUXT_POSTGRES_TEST_URL: ${{ secrets.NUXT_POSTGRES_TEST_URL }}
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billeterie_jo_test
+      NUXT_POSTGRES_TEST_URL: postgresql://postgres:postgres@localhost:5432/billeterie_jo_test
 
     steps:
       - uses: actions/checkout@v4
