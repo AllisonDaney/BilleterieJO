@@ -1,4 +1,4 @@
-# .github/workflows/test.yml
+# .github/workflows/test.yml (ou ton fichier CI)
 name: Tests
 on: [push, pull_request]
 
@@ -7,9 +7,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: npm ci
-      - run: npm run test:coverage
-      - uses: codecov/codecov-action@v4
+      
+      - uses: pnpm/action-setup@v2
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          version: 10
+      
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      
+      - run: pnpm install --frozen-lockfile
+      
+      - run: pnpm run test:coverage
+      
+      - uses: codecov/codecov-action@v4
