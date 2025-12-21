@@ -23,7 +23,8 @@
     "drizzle:seed": "tsx server/database/seed/index.ts",
     "test:drizzle:seed": "tsx server/database/seed/index.test.ts",
     "test:drizzle:push": "drizzle-kit push --config drizzle.config.test.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "test:coverage": "vitest --coverage"
   },
   "dependencies": {
     "@bitjson/qr-code": "^1.0.2",
