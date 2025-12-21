@@ -1,7 +1,7 @@
 # Documentation technique - Billetterie JO
 
-[![codecov](https://codecov.io/gh/AllisonDaney/billeterie-jo/branch/main/graph/badge.svg)](https://codecov.io/gh/AllisonDaney/billeterie-jo)
-[![Tests](https://github.com/AllisonDaney/billeterie-jo/actions/workflows/test.yml/badge.svg)](https://github.com/AllisonDaney/billeterie-jo/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/AllisonDaney/BilleterieJO/branch/main/graph/badge.svg)](https://codecov.io/gh/AllisonDaney/BilleterieJO)
+[![Tests](https://github.com/AllisonDaney/BilleterieJO/actions/workflows/test.yml/badge.svg)](https://github.com/AllisonDaney/BilleterieJO/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Sommaire
