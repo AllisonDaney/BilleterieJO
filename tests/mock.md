@@ -22,7 +22,7 @@ Date : 02/30
 
 ---
 
-## Variables d’environnement de TEST
+## Variables d'environnement de TEST
 
 ```env
 # Nuxt / API

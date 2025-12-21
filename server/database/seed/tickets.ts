@@ -7,7 +7,7 @@ export async function seedTickets(db: any) {
     {
       name: 'Offre Solo',
       price: 29,
-      description: 'Idéale pour vivre l’événement à votre rythme.',
+      description: "Idéale pour vivre l'événement à votre rythme.",
       list: [
         '1 billet pour une épreuve au choix',
         'E-ticket sécurisé',
@@ -19,7 +19,7 @@ export async function seedTickets(db: any) {
     {
       name: 'Offre Duo',
       price: 55,
-      description: 'Parfait pour partager l’émotion des JO à deux.',
+      description: "Parfait pour partager l'émotion des JO à deux.",
       list: [
         '2 billets pour la même épreuve',
         'Placement côte à côte garanti',

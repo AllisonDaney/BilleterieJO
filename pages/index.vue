@@ -15,7 +15,7 @@ definePageMeta({
           Réservez vos billets pour les Jeux Olympiques 2024
         </h1>
         <p class="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
-          Assistez aux plus grandes compétitions sportives en toute simplicité. Choisissez votre offre, sécurisez vos billets et vivez l’émotion des JO en direct.
+          Assistez aux plus grandes compétitions sportives en toute simplicité. Choisissez votre offre, sécurisez vos billets et vivez l'émotion des JO en direct.
         </p>
         <div class="mt-10 flex items-center justify-center gap-x-6">
           <UButton size="xl" to="/tickets" trailing-icon="lucide-arrow-right">

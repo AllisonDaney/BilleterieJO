@@ -31,7 +31,7 @@ L'application permet aux visiteurs des JO 2024 de :
 
 ---
 
-## 2. Architecture de l’application
+## 2. Architecture de l'application
 
 - **Nuxt.js 3** : mono-repo frontend + backend avec routes `/api`
 - **Supabase** : stockage des utilisateurs, tickets, relations
@@ -42,7 +42,7 @@ L'application permet aux visiteurs des JO 2024 de :
 
 ---
 
-## 3. Sécurité de l’application
+## 3. Sécurité de l'application
 
 | Élément              | Sécurité mise en place |
 |----------------------|------------------------|
@@ -99,18 +99,18 @@ Chaque QR code contient une URL avec JWT encodant :
 
 ## 7. Paiement et validation
 
-Le processus de paiement et de validation s’effectue ainsi :
+Le processus de paiement et de validation s'effectue ainsi :
 
 1. **Stripe** génère une session de paiement sécurisée.
 2. À la validation du paiement :
-   - Une **clé unique d’achat** est générée.
+   - Une **clé unique d'achat** est générée.
    - Un **ticket** est créé en base de données (`usersTickets`).
    - Un **QR code** contenant un JWT est généré et hébergé sur **Cloudinary**.
    - Un **email de confirmation** est envoyé à l'utilisateur.
-3. Le jour de l’événement :
+3. Le jour de l'événement :
    - L'utilisateur présente le QR code.
-   - L’employé le scanne via l’application.
-   - L’API vérifie :
+   - L'employé le scanne via l'application.
+   - L'API vérifie :
      - La **validité du JWT**
      - La **correspondance entre les 2 clés** (compte + achat)
      - Le champ **`isUsed`** pour éviter les réutilisations
@@ -121,5 +121,5 @@ Le processus de paiement et de validation s’effectue ainsi :
 
 Voir le fichier [`tests/mock.md`](tests/mock.md) pour :
 - Les identifiants de test (admin, employé, utilisateur)
-- Les variables d’environnement de production et de test
+- Les variables d'environnement de production et de test
 - Carte de test pour stripe
