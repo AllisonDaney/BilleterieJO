@@ -29,7 +29,7 @@ export function useDrizzleToSeed(mode: string = 'production') {
     throw new Error('Missing NUXT_POSTGRES_URL')
   }
 
-  const client = postgres(url, { ssl: 'require' })
+  const client = postgres(url, { ssl: false })
   const db = drizzle(client, { schema })
 
   return { db, client }
