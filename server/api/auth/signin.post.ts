@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm'
 import { createError, defineEventHandler, readBody } from 'h3'
 import * as jose from 'jose'
 import { users } from '~~/server/database/schema/users'
-import { useDrizzle } from '~~/server/utils/useDrizzle'
+import { useDrizzle, getJwtSecret } from '~~/server/utils/useDrizzle'
 
 type AuthenticatedUser = SelectUser & {
   role: Pick<SelectRole, 'name' | 'slug'>
@@ -38,7 +38,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const secret = new TextEncoder().encode(config.private.NUXT_JWT_SECRET)
+  const secret = new TextEncoder().encode(getJwtSecret())
 
   const token = await new jose.SignJWT({ id: user.id, role: user.role.slug })
     .setProtectedHeader({ alg: 'HS256' })
