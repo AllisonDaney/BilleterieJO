@@ -1,16 +1,21 @@
-# .github/workflows/test.yml (ou ton fichier CI)
+# .github/workflows/test.yml
 name: Tests
 on: [push, pull_request]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    
+    env:
+      APP_ENV: test
+      NUXT_POSTGRES_TEST_URL: ${{ secrets.NUXT_POSTGRES_TEST_URL }}
+    
     steps:
       - uses: actions/checkout@v4
       
       - uses: pnpm/action-setup@v2
         with:
-          version: 10
+          version: 8
       
       - uses: actions/setup-node@v4
         with:
