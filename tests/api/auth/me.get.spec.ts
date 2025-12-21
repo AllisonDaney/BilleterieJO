@@ -1,36 +1,29 @@
 import type { SelectUser } from '~/server/database/schema/users'
 import crypto from 'node:crypto'
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import handler from '~/server/api/auth/me.get'
+import signinHandler from '~/server/api/auth/signin.post'
 import { getTestUsers } from '~/server/database/seed/users'
 import { useDrizzle } from '~/server/utils/useDrizzle'
 import { useTest } from '~/tests/utils/useTest'
-import 'dotenv/config'
 
 let user: SelectUser
 
 beforeAll(async () => {
   const { db } = useDrizzle()
-
-  await setup({
-    host: process.env.NUXT_PROJECT_URL,
-  })
-
+  const { createMockEvent } = useTest()
   const { userUser, notHashedPassword } = await getTestUsers(db)
 
-  const res = await $fetch('/api/auth/signin', {
-    method: 'POST',
-    body: {
-      email: userUser?.email,
-      password: notHashedPassword,
-    },
-  })
+  const signinEvent = createMockEvent({
+    email: userUser?.email,
+    password: notHashedPassword,
+  }, {}, 'POST')
 
+  const res = await signinHandler(signinEvent)
   user = res.user as SelectUser
 })
 
-describe('gET /api/auth/me', () => {
+describe('GET /api/auth/me', () => {
   const { createMockEvent } = useTest()
 
   it('should return the current authenticated user without password or securityKey', async () => {
@@ -41,7 +34,6 @@ describe('gET /api/auth/me', () => {
     })
 
     const res = await handler(event)
-
     const userResponse = res.user as SelectUser
 
     expect(res.statusCode).toBe(200)
@@ -68,6 +60,8 @@ describe('gET /api/auth/me', () => {
       } as any
 
       await handler(event)
+      
+      expect.fail('Should have thrown 401 error')
     }
     catch (error: any) {
       expect(error.statusCode).toBe(401)

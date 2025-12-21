@@ -1,16 +1,51 @@
-import { defineVitestConfig } from '@nuxt/test-utils/config'
+import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url'
 
-export default defineVitestConfig({
+export default defineConfig({
   test: {
-    setupFiles: ['tests/setup.ts'],
+    globals: true,
+    setupFiles: ['./tests/setup.ts'],
+    
+    include: ['tests/**/*.spec.ts'],
+    
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.nuxt/**',
+    ],
+    
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html'],
-      all: true,
-      include: ['server/api/**/*.{ts,js}'],
-      exclude: ['**/*.spec.ts', '**/node_modules/**'],
+      reporter: ['text', 'json', 'html'],
+      
+      include: [
+        'server/**/*.ts'
+      ],
+      
+      exclude: [
+        '**/*.config.ts',
+        '**/*.spec.ts',
+        '**/node_modules/**',
+        '**/dist/**',
+        '**/.nuxt/**',
+        'components/**',
+        'composables/**',
+        'layouts/**',
+        'pages/**',
+        'plugins/**',
+        'middleware/auth.global.ts',
+        'stores/**',
+        'app.vue',
+        'server/database/seed/**',
+        'server/middleware/**',
+      ],
     },
-    environment: 'nuxt',
-    include: ['tests/**/*.spec.ts'],
+  },
+  
+  resolve: {
+    alias: {
+      '~': fileURLToPath(new URL('./', import.meta.url)),
+      '~~': fileURLToPath(new URL('./', import.meta.url)),
+    },
   },
 })

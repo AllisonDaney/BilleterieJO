@@ -4,8 +4,11 @@ import * as jose from 'jose'
 import { tickets } from '~/server/database/schema/tickets'
 import { users } from '~/server/database/schema/users'
 import { usersTickets } from '~/server/database/schema/users_tickets'
-import { defineEventHandler, readBody } from 'h3'
+import { defineEventHandler, readBody, createError } from 'h3'
 import { useDrizzle, getJwtSecret } from '~~/server/utils/useDrizzle'
+import { useQRCode } from '~~/shared/utils/useQRCode'
+import { useCloudinary } from '~~/shared/utils/useCloudinary'
+import { useEmail } from '~~/shared/utils/useEmail'
 
 function generateTicketKey(): string {
   return randomBytes(32).toString('hex')
