@@ -5,11 +5,28 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: billeterie_jo_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
     
     env:
       APP_ENV: test
+      NUXT_JWT_SECRET: test-jwt-secret-key-minimum-32-characters-for-github-actions
       NUXT_POSTGRES_TEST_URL: ${{ secrets.NUXT_POSTGRES_TEST_URL }}
-    
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/billeterie_jo_test
+
     steps:
       - uses: actions/checkout@v4
       
@@ -23,7 +40,18 @@ jobs:
           cache: 'pnpm'
       
       - run: pnpm install --frozen-lockfile
+
+      - name: Setup database schema
+        run: pnpm run test:drizzle:push
       
-      - run: pnpm run test:coverage
+      - name: Seed database
+        run: pnpm run test:drizzle:seed
       
-      - uses: codecov/codecov-action@v4
+      - name: Run tests with coverage
+        run: pnpm run test:coverage
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
