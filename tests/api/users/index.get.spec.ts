@@ -1,35 +1,28 @@
 import type { SelectUser } from '~/server/database/schema/users'
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
 import { beforeAll, describe, expect, it } from 'vitest'
 import handler from '~/server/api/users/index.get'
+import signinHandler from '~/server/api/auth/signin.post'
 import { getTestUsers } from '~/server/database/seed/users'
 import { useDrizzle } from '~/server/utils/useDrizzle'
 import { useTest } from '~/tests/utils/useTest'
-import 'dotenv/config'
 
 let user: SelectUser
 
 beforeAll(async () => {
   const { db } = useDrizzle()
-
-  await setup({
-    host: process.env.NUXT_PROJECT_URL,
-  })
-
+  const { createMockEvent } = useTest()
   const { userEmployee, notHashedPassword } = await getTestUsers(db)
 
-  const res = await $fetch('/api/auth/signin', {
-    method: 'POST',
-    body: {
-      email: userEmployee?.email,
-      password: notHashedPassword,
-    },
-  })
+  const signinEvent = createMockEvent({
+    email: userEmployee?.email,
+    password: notHashedPassword,
+  }, {}, 'POST')
 
+  const res = await signinHandler(signinEvent)
   user = res.user as SelectUser
 })
 
-describe('gET /api/users', () => {
+describe('GET /api/users', () => {
   const { createMockEvent } = useTest()
 
   it('should return a paginated list of users with default limit', async () => {
@@ -84,9 +77,11 @@ describe('gET /api/users', () => {
       const event = createMockEvent({}, {})
 
       await handler(event)
+      
+      expect.fail('Should have thrown 401 error')
     }
     catch (error: any) {
-      expect(error.statusCode).toBe(401)
+      expect(error.statusCode || error.cause?.statusCode).toBe(401)
     }
   })
 })

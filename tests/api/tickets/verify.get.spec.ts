@@ -2,36 +2,32 @@ import type { SelectUser } from '~/server/database/schema/users'
 import { randomUUID, createHash, randomBytes } from 'node:crypto'
 import { beforeAll, describe, expect, it } from 'vitest'
 import * as jose from 'jose'
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
 import { eq } from 'drizzle-orm'
 import handler from '~/server/api/tickets/verify.get'
+import signinHandler from '~/server/api/auth/signin.post'
 import { getTestUsers } from '~/server/database/seed/users'
-import { useDrizzle, getJwtSecret } from '~/server/utils/useDrizzle'
+import { useDrizzle } from '~/server/utils/useDrizzle'
 import { useTest } from '~/tests/utils/useTest'
 import { usersTickets } from '~/server/database/schema/users_tickets'
-import { tickets } from '~/server/database/schema/tickets'
-import 'dotenv/config'
 
 let user: SelectUser
 let userTicket: any
 
+function getJwtSecret() {
+  return process.env.NUXT_JWT_SECRET || 'test-jwt-secret-key-minimum-32-chars'
+}
+
 beforeAll(async () => {
   const { db } = useDrizzle()
-
-  await setup({
-    host: process.env.NUXT_PROJECT_URL,
-  })
-
+  const { createMockEvent } = useTest()
   const { userUser, notHashedPassword } = await getTestUsers(db)
 
-  const res = await $fetch('/api/auth/signin', {
-    method: 'POST',
-    body: {
-      email: userUser?.email,
-      password: notHashedPassword,
-    },
-  })
+  const signinEvent = createMockEvent({
+    email: userUser?.email,
+    password: notHashedPassword,
+  }, {}, 'POST')
 
+  const res = await signinHandler(signinEvent)
   user = res.user as SelectUser
 
   // Get or create a user ticket
@@ -70,7 +66,7 @@ async function generateTicketToken(userId: string, ticketId: string, timestamp: 
     .sign(new TextEncoder().encode(getJwtSecret()))
 }
 
-describe('gET /api/tickets/verify', () => {
+describe('GET /api/tickets/verify', () => {
   const { createMockEvent } = useTest()
 
   it('should return error if no token', async () => {

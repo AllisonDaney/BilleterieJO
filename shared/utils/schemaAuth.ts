@@ -1,6 +1,5 @@
 import { t } from 'i18next'
-
-const { z } = useZod()
+import { z } from 'zod'
 
 export const schemaSigninForm = z.object({
   email: z.string().email(),

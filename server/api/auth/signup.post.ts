@@ -5,6 +5,7 @@ import { createError, defineEventHandler, readBody } from 'h3'
 import { roles } from '~~/server/database/schema/roles'
 import { users } from '~~/server/database/schema/users'
 import { useDrizzle } from '~~/server/utils/useDrizzle'
+import { schemaSignupForm } from '~~/shared/utils/schemaAuth'
 
 export default defineEventHandler(async (event) => {
   const { db, client } = useDrizzle()

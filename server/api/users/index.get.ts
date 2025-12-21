@@ -1,5 +1,5 @@
 import { asc, eq, sql } from 'drizzle-orm'
-import { defineEventHandler, getQuery } from 'h3'
+import { defineEventHandler, getQuery, createError } from 'h3'
 import { roles } from '~~/server/database/schema/roles'
 import { users } from '~~/server/database/schema/users'
 import { useDrizzle } from '~~/server/utils/useDrizzle'

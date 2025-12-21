@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm'
-import { defineEventHandler } from 'h3'
+import { defineEventHandler, createError } from 'h3'
 import { users } from '~/server/database/schema/users'
 import { useDrizzle } from '~/server/utils/useDrizzle'
 

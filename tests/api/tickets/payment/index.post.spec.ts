@@ -1,11 +1,10 @@
 import type { SelectUser } from '~/server/database/schema/users'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
 import handler from '~/server/api/tickets/payment/index.post'
+import signinHandler from '~/server/api/auth/signin.post'
 import { getTestUsers } from '~/server/database/seed/users'
 import { useDrizzle } from '~/server/utils/useDrizzle'
 import { useTest } from '~/tests/utils/useTest'
-import 'dotenv/config'
 
 vi.mock('stripe', () => {
   return {
@@ -32,21 +31,15 @@ let user: SelectUser
 
 beforeAll(async () => {
   const { db } = useDrizzle()
-
-  await setup({
-    host: process.env.NUXT_PROJECT_URL,
-  })
-
+  const { createMockEvent } = useTest()
   const { userUser, notHashedPassword } = await getTestUsers(db)
 
-  const res = await $fetch('/api/auth/signin', {
-    method: 'POST',
-    body: {
-      email: userUser?.email,
-      password: notHashedPassword,
-    },
-  })
+  const signinEvent = createMockEvent({
+    email: userUser?.email,
+    password: notHashedPassword,
+  }, {}, 'POST')
 
+  const res = await signinHandler(signinEvent)
   user = res.user as SelectUser
 })
 

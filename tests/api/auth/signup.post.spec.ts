@@ -1,21 +1,13 @@
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import handler from '~/server/api/auth/signup.post'
 import { useTest } from '~/tests/utils/useTest'
-import 'dotenv/config'
 
-beforeAll(async () => {
-  await setup({
-    host: process.env.NUXT_PROJECT_URL,
-  })
-})
-
-describe('pOST /api/auth/signup', () => {
+describe('POST /api/auth/signup', () => {
   const { createMockEvent } = useTest()
 
-  const randomEmail = `user_${Math.random().toString(36).substring(2, 8)}@example.com`
-
   it('should register a new user and return success message', async () => {
+    const randomEmail = `user_${Math.random().toString(36).substring(2, 8)}@example.com`
+    
     const event = createMockEvent({
       firstname: 'John',
       lastname: 'Doe',
@@ -32,27 +24,29 @@ describe('pOST /api/auth/signup', () => {
 
   it('should fail if the email is already taken', async () => {
     const reusedEmail = `taken_${Math.random().toString(36).substring(2, 8)}@example.com`
-    await $fetch('/api/auth/signup', {
-      method: 'POST',
-      body: {
-        firstname: 'Alice',
-        lastname: 'Dupont',
-        email: reusedEmail,
-        password: 'SecurePass456!',
-        confirmPassword: 'SecurePass456!',
-      },
-    })
+    
+    const firstEvent = createMockEvent({
+      firstname: 'Alice',
+      lastname: 'Dupont',
+      email: reusedEmail,
+      password: 'SecurePass456!',
+      confirmPassword: 'SecurePass456!',
+    }, {}, 'POST')
+    
+    await handler(firstEvent)
 
     try {
-      const event = createMockEvent({
+      const secondEvent = createMockEvent({
         firstname: 'John',
         lastname: 'Doe',
-        email: randomEmail,
+        email: reusedEmail,
         password: 'Password123!',
         confirmPassword: 'Password123!',
       }, {}, 'POST')
 
-      await handler(event)
+      await handler(secondEvent)
+      
+      expect.fail('Should have thrown an error for duplicate email')
     }
     catch (error: any) {
       expect(error.cause).toBeDefined()
@@ -72,6 +66,8 @@ describe('pOST /api/auth/signup', () => {
       }, {}, 'POST')
 
       await handler(event)
+      
+      expect.fail('Should have thrown an error for invalid form')
     }
     catch (error: any) {
       expect(error.cause).toBeDefined()
